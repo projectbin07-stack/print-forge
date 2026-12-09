@@ -5,4 +5,4 @@ Every generator builds its solid so that it is closed and consistently wound by 
 (Bambu Lab P1S, P1P, X1 Carbon, A1 and A1 mini).
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

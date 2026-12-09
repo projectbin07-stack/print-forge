@@ -41,3 +41,16 @@ def test_unknown_printer() -> None:
 def test_cli_accepts_registry_aliases(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["bead", "--list-presets", "--printer", "X1C"]) == 0
     capsys.readouterr()
+
+
+def test_registry_is_schema_2_from_gcode_insight_v0_4_0() -> None:
+    # Schema 2 adds connection facts; print-forge only reads build volumes, which must not move.
+    reg = load_registry()
+    assert reg.schema_version == 2
+    assert reg.version == 2
+    p1s = reg.printer("P1S")
+    assert p1s is not None
+    assert p1s.build_volume_mm == (256.0, 256.0, 256.0)
+    assert p1s.connection.slicer_model_id is not None
+    assert p1s.connection.slicer_model_id.basis == "official"
+    assert get_printer("p1s").x == 256.0

@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-09
+
+### Changed
+
+- **Registry schema 2.** `registry.py` and `print_registry.json` are now the gcode-insight
+  v0.4.0 copies (registry version 2, schema 2: connection facts per printer and AMS models).
+  print-forge reads only build volumes from it, and they are unchanged, so every generated part
+  and plate is the same as in 0.2.0. All four print tools now ship the same registry.
+- CI installs stl-doctor v0.4.0 and printfarm-planner v0.6.0, and the `registry` job compares
+  the vendored files with gcode-insight v0.4.0.
+
+### Added
+
+- `tests/test_registry.py` checks the registry is schema 2 and that the P1S build volume and its
+  official slicer model id come through.
+
 ## [0.2.0] - 2026-11-25
 
 ### Changed
@@ -83,6 +99,7 @@ All notable changes to this project are documented here. The format follows
   socket dimensions, glyph coverage, packer invariants, IO round trips, manifest totals, HTML
   well-formedness, CLI; stl-doctor and printfarm-planner compatibility tests required in CI.
 
+[0.3.0]: https://github.com/projectbin07-stack/print-forge/releases/tag/v0.3.0
 [0.2.0]: https://github.com/projectbin07-stack/print-forge/releases/tag/v0.2.0
 [0.1.1]: https://github.com/projectbin07-stack/print-forge/releases/tag/v0.1.1
 [0.1.0]: https://github.com/projectbin07-stack/print-forge/releases/tag/v0.1.0

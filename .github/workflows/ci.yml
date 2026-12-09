@@ -32,11 +32,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: python -m pip install -e ".[dev]"
-      - name: Install stl-doctor v0.3.0 and printfarm-planner v0.5.0 from their public tags
+      - name: Install stl-doctor v0.4.0 and printfarm-planner v0.6.0 from their public tags
         run: >
           python -m pip install
-          "stl-doctor @ git+https://github.com/projectbin07-stack/stl-doctor@v0.3.0"
-          "printfarm-planner @ git+https://github.com/projectbin07-stack/printfarm-planner@v0.5.0"
+          "stl-doctor @ git+https://github.com/projectbin07-stack/stl-doctor@v0.4.0"
+          "printfarm-planner @ git+https://github.com/projectbin07-stack/printfarm-planner@v0.6.0"
       - name: Lint
         run: ruff check .
       - name: Format
@@ -93,15 +93,15 @@ jobs:
   registry:
     # The printer and material registry is vendored from gcode-insight (the canonical copy).
     # Both files must be byte-identical to the pinned release; see gcode-insight docs/registry.md.
-    name: registry matches gcode-insight v0.3.0
+    name: registry matches gcode-insight v0.4.0
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Compare vendored registry files
         run: |
-          base=https://raw.githubusercontent.com/projectbin07-stack/gcode-insight/v0.3.0/src/gcode_insight
+          base=https://raw.githubusercontent.com/projectbin07-stack/gcode-insight/v0.4.0/src/gcode_insight
           for f in registry.py print_registry.json; do
             curl -fsSL "$base/$f" -o "/tmp/$f"
             cmp "/tmp/$f" "src/print_forge/$f"
-            echo "$f matches gcode-insight v0.3.0"
+            echo "$f matches gcode-insight v0.4.0"
           done
